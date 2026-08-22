@@ -14,3 +14,16 @@ export function dec(value: string | number | BigNumber): BigNumber {
 }
 
 export const ZERO = dec(0);
+
+export function formatMoney(value: string | number | BigNumber): string {
+  return dec(value).toFixed(18);
+}
+
+export function isPositiveMoney(value: string): boolean {
+  try {
+    const n = dec(value);
+    return n.isFinite() && n.gt(0);
+  } catch {
+    return false;
+  }
+}
